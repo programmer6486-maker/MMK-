@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Document</title>
+   <style>
+  .ex-card:hover .card {
+  transform: rotateY(180deg) translateX(100%);
+}
+.ex-card {
+  perspective: 300px;
+}
+.card {
+  transition: 0.7s;
+  transform-style: preserve-3d;
+  transform-origin: right;
+  position: relative;
+}
+.card-front, .card-back {
+  backface-visibility: hidden;
+  position: absolute;
+}
+.card-back {
+  transform: rotateY(180deg) translateZ(1px);
+}
+.bom{
+   border: 8px inset lightgray;
+width: 200px;
+height: 200px;
+margin: 20px;
+background-color: gray;
+}
+   </style>
+</head>
+<body>
+   <!-- Card Flick-->
+   <div class="ex-card">
+      <div class="card">
+        <div class="card-front">A</div>
+        <div class="card-back">B</div>
+      </div>
+    </div>
+
+
+    <div class="animated shake"> Shaking</div>
+
+
+<div class="bom">
+
+
+</div>
+
+
+</body>
+</html>

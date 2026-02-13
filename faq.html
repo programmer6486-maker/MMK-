@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - M.M.K Bicycle Services</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7ff;
+            color: #212529;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .faq-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #4361ee;
+        }
+        
+        .faq-header h1 {
+            color: #3a0ca3;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .search-box {
+            max-width: 500px;
+            margin: 30px auto;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 25px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .search-box input:focus {
+            border-color: #4361ee;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+            outline: none;
+        }
+        
+        .search-box button {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #4361ee;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .search-box button:hover {
+            background: #3a0ca3;
+        }
+        
+        .faq-categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .category-btn {
+            padding: 10px 20px;
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .category-btn.active,
+        .category-btn:hover {
+            background: #4361ee;
+            color: white;
+            border-color: #4361ee;
+        }
+        
+        .faq-section {
+            margin-bottom: 30px;
+        }
+        
+        .faq-section h2 {
+            color: #3a0ca3;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .faq-item {
+            background: white;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: #3a0ca3;
+            transition: all 0.3s;
+        }
+        
+        .faq-question:hover {
+            background: #f8f9fa;
+        }
+        
+        .faq-question::after {
+            content: '+';
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+        
+        .faq-item.active .faq-question::after {
+            transform: rotate(45deg);
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 0 20px 20px 20px;
+            max-height: 500px;
+        }
+        
+        .back-button {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #f72585;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+        
+        .back-button:hover {
+            background-color: #e51276;
+            transform: translateY(-2px);
+        }
+        
+        .contact-promo {
+            background: linear-gradient(135deg, #4361ee, #3a0ca3);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .contact-promo h2 {
+            color: white;
+            margin-bottom: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 15px;
+            }
+            
+            .faq-header h1 {
+                font-size: 2rem;
+            }
+            
+            .faq-categories {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .category-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="faq-header">
+            <h1>Frequently Asked Questions</h1>
+            <p>Find answers to common questions about our bicycle services</p>
+        </div>
+        
+        <div class="search-box">
+            <input type="text" placeholder="Search for questions..." id="faqSearch">
+            <button type="button">
+                <i class="fas fa-search"></i>
+            </button>
+        </div>
+        
+        <div class="faq-categories">
+            <button class="category-btn active" data-category="all">All Questions</button>
+            <button class="category-btn" data-category="services">Services</button>
+            <button class="category-btn" data-category="pricing">Pricing</button>
+            <button class="category-btn" data-category="repairs">Repairs</button>
+            <button class="category-btn" data-category="booking">Booking</button>
+            <button class="category-btn" data-category="warranty">Warranty</button>
+        </div>
+        
+        <div class="faq-section">
+            <h2>General Questions</h2>
+            <div class="faq-item" data-category="services">
+                <div class="faq-question">
+                    What types of bicycles do you service?
+                </div>
+                <div class="faq-answer">
+                    <p>We service all types of bicycles including road bikes, mountain bikes, hybrid bikes, electric bikes, BMX, and children's bikes. Our certified mechanics have experience with all major brands and bicycle types.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item" data-category="services">
+                <div class="faq-question">
+                    Do I need an appointment for service?
+                </div>
+                <div class="faq-answer">
+                    <p>While walk-ins are welcome, we highly recommend scheduling an appointment to ensure prompt service. You can book online through our website, call us, or visit our workshop. Emergency repairs are prioritized and may not require appointments.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item" data-category="booking">
+                <div class="faq-question">
+                    How long do typical repairs take?
+                </div>
+                <div class="faq-answer">
+                    <p>Repair times vary depending on the service:</p>
+                    <ul>
+                        <li>Basic repairs: 1-2 hours</li>
+                        <li>Standard tune-ups: 2-3 hours</li>
+                        <li>Major overhauls: 4-5 hours</li>
+                        <li>Custom builds: 1-2 days</li>
+                    </ul>
+                    <p>We provide time estimates during the initial assessment.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="faq-section">
+            <h2>Pricing & Payment</h2>
+            <div class="faq-item" data-category="pricing">
+                <div class="faq-question">
+                    Do you provide fee estimates?
+                </div>
+                <div class="faq-answer">
+                    <p>Yes, we provide fee estimates for all services. After inspecting your bicycle, we'll provide a detailed quote including labor costs and any necessary parts. We'll never proceed with repairs without your approval.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item" data-category="pricing">
+                <div class="faq-question">
+                    What payment methods do you accept?
+                </div>
+                <div class="faq-answer">
+                    <p>We accept all, the major credit cards (Visa, MasterCard), debit cards, cash on delivery, and mobile payments (Opay Pay, Moniepoint Pay). Payment is due upon completion of service.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item" data-category="pricing">
+                <div class="faq-question">
+                    Do you offer payment plans?
+                </div>
+                <div class="faq-answer">
+                    <p>For services over ₦1000, we offer payment plans through our financing partners.But typically we reduce a 10% for our regular customers.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="faq-section">
+            <h2>Repairs & Services</h2>
+            <div class="faq-item" data-category="repairs">
+                <div class="faq-question">
+                    What's included in a basic tune-up?
+                </div>
+                <div class="faq-answer">
+                    <p>Our basic tune-up includes:</p>
+                    <ul>
+                        <li>Brake adjustment and pad inspection</li>
+                        <li>Gear adjustment and cable tension</li>
+                        <li>Tire pressure check and inflation</li>
+                        <li>Chain lubrication</li>
+                        <li>Frame and component cleaning</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="faq-item" data-category="repairs">
+                <div class="faq-question">
+                    Do you work on electric bicycles?
+                </div>
+                <div class="faq-answer">
+                    <p>Yes, we're certified to service most major electric bicycle brands. Our services include motor diagnostics, battery testing and replacement, controller repairs, and general maintenance. We work with Bosch, Shimano, Yamaha, and other major e-bike systems.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item" data-category="repairs">
+                <div class="faq-question">
+                    Can you repair carbon fiber frames?
+                </div>
+                <div class="faq-answer">
+                    <p>No because they perform minor carbon fiber repairs including crack inspection, surface damage repair, and component mounting. For major structural damage,and it work with specialized carbon repair partners and can coordinate the repair process for you.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="faq-section">
+            <h2>Warranty & Guarantees</h2>
+            <div class="faq-item" data-category="warranty">
+                <div class="faq-question">
+                    What is your service warranty?
+                </div>
+                <div class="faq-answer">
+                    <p>We offer a 48-hours labor warranty on all our services. This means if any issue arises related to our workmanship within 2 days, we'll fix it free of charge.But if it's a Parts we have not carry their manufacturer's warranty.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item" data-category="warranty">
+                <div class="faq-question">
+                    Do you honor manufacturer warranties?
+                </div>
+                <div class="faq-answer">
+                    <p>No, we don't have an authorize service center for any bicycle brands and We can't process any manufacture warranty claims.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item" data-category="warranty">
+                <div class="faq-question">
+                    What isn't covered by your warranty?
+                </div>
+                <div class="faq-answer">
+                    <p>Our warranty doesn't cover:</p>
+                    <ul>
+                        <li>Normal wear and tear</li>
+                        <li>Damage from accidents or misuse</li>
+                        <li>Issues with components</li>
+                        <li>Pre-existing conditions not disclosed</li>
+                        <li>Damage from improper maintenance after service</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="contact-promo">
+            <h2>Still Have Questions?</h2>
+            <p>Our team is here to help! Contact us for personalized assistance.</p>
+            <a href="contact.html" class="back-button" style="background: white; color: #4361ee; margin-top: 15px;">Contact Support</a>
+        </div>
+        
+        <div style="text-align: center;">
+            <a href="index.php" class="back-button">← Back to Home</a>
+        </div>
+    </div>
+
+    <script>
+        // FAQ Accordion functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                item.classList.toggle('active');
+            });
+        });
+        
+        // Category filtering
+        document.querySelectorAll('.category-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                document.querySelectorAll('.category-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                const category = button.getAttribute('data-category');
+                const faqItems = document.querySelectorAll('.faq-item');
+                
+                faqItems.forEach(item => {
+                    if (category === 'all' || item.getAttribute('data-category') === category) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Search functionality
+        document.getElementById('faqSearch').addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question').textContent.toLowerCase();
+                const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
+                
+                if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

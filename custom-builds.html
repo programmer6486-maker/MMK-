@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Builds - M.M.K Bicycle Services</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7ff;
+            color: #212529;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .service-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #4361ee;
+        }
+        
+        .service-header h1 {
+            color: #3a0ca3;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .service-icon {
+            font-size: 4rem;
+            color: #4361ee;
+            margin-bottom: 20px;
+        }
+        
+        .service-section {
+            margin-bottom: 30px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .service-section h2 {
+            color: #3a0ca3;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .service-section p {
+            margin-bottom: 15px;
+        }
+        
+        .service-section ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .service-section li {
+            margin-bottom: 8px;
+        }
+        
+        .back-button {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #f72585;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+        
+        .back-button:hover {
+            background-color: #e51276;
+            transform: translateY(-2px);
+        }
+        
+        .build-process {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .process-step {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+        
+        .process-step:hover {
+            background: #4361ee;
+            color: white;
+            transform: translateY(-5px);
+        }
+        
+        .process-step .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: #4361ee;
+            color: white;
+            border-radius: 50%;
+            line-height: 40px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .process-step:hover .step-number {
+            background: white;
+            color: #4361ee;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .gallery-item {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .cta-box {
+            background: linear-gradient(135deg, #4361ee, #3a0ca3);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background-color: #f72585;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            margin-top: 15px;
+        }
+        
+        .cta-button:hover {
+            background-color: #e51276;
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 15px;
+            }
+            
+            .service-header h1 {
+                font-size: 2rem;
+            }
+            
+            .service-section {
+                padding: 20px;
+            }
+            
+            .build-process {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="service-header">
+            <div class="service-icon">
+                <i class="fas fa-bicycle"></i>
+            </div>
+            <h1>Custom Builds</h1>
+            <p>Create your dream bicycle with our expert custom building service</p>
+        </div>
+        
+        <div class="service-section">
+            <h2>Your Vision, Our Expertise</h2>
+            <p>At M.M.K Bicycle Services, we specialize in creating unique, personalized bicycles that perfectly match your riding style, preferences, and dreams. Whether you're looking for a high-performance road machine, a rugged mountain bike, or a comfortable commuter, we'll bring your vision to life.</p>
+            
+            <h3>Why Choose a Custom Build?</h3>
+            <ul>
+                <li><strong>Perfect Fit:</strong> Custom geometry for optimal comfort and performance</li>
+                <li><strong>Premium Components:</strong> Hand-selected parts that match your needs</li>
+                <li><strong>Unique Design:</strong> Stand out with a one of a kind bicycle</li>
+                <li><strong>Expert Assembly:</strong> Precision building by certified mechanics</li>
+                <li><strong>Long-term Value:</strong> Higher quality and better resale value</li>
+            </ul>
+        </div>
+        
+        <div class="service-section">
+            <h2>Our Custom Build Process</h2>
+            <p>We guide you through every step of creating your perfect bicycle:</p>
+            
+            <div class="build-process">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h3>Consultation</h3>
+                    <p>Discuss your needs, riding style, and budget</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h3>Design</h3>
+                    <p>Create your custom specification and component list</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h3>Component Selection</h3>
+                    <p>Choose from premium brands and custom options</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h3>Assembly</h3>
+                    <p>Expert building with attention to every detail</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">5</div>
+                    <h3>Fitting & Testing</h3>
+                    <p>Professional bike fit and comprehensive testing</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="service-section">
+            <h2>Custom Build Options</h2>
+            
+            <h3>Frame Types:</h3>
+            <ul>
+                <li><strong>Road Bikes:</strong> Lightweight carbon and aluminum frames</li>
+                <li><strong>Mountain Bikes:</strong> Full suspension and hardtail options</li>
+                <li><strong>Gravel Bikes:</strong> Versatile frames for any terrain</li>
+                <li><strong>Commuter Bikes:</strong> Practical and comfortable designs</li>
+                <li><strong>E-Bikes:</strong> Custom electric bicycle builds</li>
+                <li><strong>Custom Geometry:</strong> Bespoke frame design service</li>
+            </ul>
+            
+            <h3>Component Packages:</h3>
+            <ul>
+                <li><strong>Entry Level:</strong> Reliable components for everyday riding</li>
+                <li><strong>Performance:</strong> Mid-range components for enthusiastic riders</li>
+                <li><strong>Professional:</strong> High-end components for serious cyclists</li>
+                <li><strong>Bespoke:</strong> Mix-and-match from any manufacturer</li>
+            </ul>
+        </div>
+        
+        <div class="service-section">
+            <h2>Recent Custom Builds</h2>
+            <p>Here are some of our recent custom creations:</p>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="images/road.jpg" alt="Custom Road Bike">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/mount.jpg" alt="Custom Mountain Bike">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/gona.png" alt="Custom Gravel Bike">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/1.jpeg" alt="Custom Gravel Bike">
+                </div> <div class="gallery-item">
+                    <img src="images/kit1.jpg" alt="Custom Gravel Bike">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/gona1.png" alt="Custom E-Bike">
+                </div>
+            </div>
+        </div>
+        
+        <div class="service-section">
+            <h2>Pricing & Timeline</h2>
+            <p>Custom build projects typically range from ₦5,500 to ₦10,000+ depending on your component choices and frame selection.</p>
+            
+            <h3>Typical Timeline:</h3>
+            <ul>
+                <li><strong>Consultation & Design:</strong> 1-2 weeks</li>
+                <li><strong>Component Sourcing:</strong> 2-4 weeks</li>
+                <li><strong>Assembly & Fitting:</strong> 1-2 weeks</li>
+                <li><strong>Total Project Time:</strong> 4-8 weeks</li>
+            </ul>
+            
+            <p><strong>Deposit:</strong> 50% deposit required to begin component ordering</p>
+        </div>
+        
+        <div class="cta-box">
+            <h2>Start Your Custom Build Journey</h2>
+            <p>Schedule a free consultation to discuss your dream bicycle!</p>
+            <a href="contact.html" class="cta-button">Book Consultation</a>
+        </div>
+        
+        <a href="index.php" class="back-button">← Back to Home</a>
+    </div>
+</body>
+</html>
